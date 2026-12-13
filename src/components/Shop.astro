@@ -1,0 +1,38 @@
+---
+/** The Figma's dark shop banner (outlined box + button), with a short product list added. */
+import { SHOP, formatRsd } from '../data/content';
+---
+
+<section
+  id="prodavnica"
+  class="grain bg-ink py-20 text-white sm:py-24"
+  aria-labelledby="shop-title"
+>
+  <div class="container-page">
+    <div
+      class="grid gap-10 border border-white/25 p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:p-14"
+      data-reveal
+    >
+      <div>
+        <p class="eyebrow text-peach">{SHOP.eyebrow}</p>
+        <h2 id="shop-title" class="display mt-3 text-[clamp(2.25rem,5vw,3.75rem)] uppercase">
+          {SHOP.title}
+        </h2>
+        <p class="mt-4 max-w-lg text-lg text-white/80">{SHOP.text}</p>
+        <a href="#kontakt" class="btn mt-8 bg-maroon text-white hover:bg-peach hover:text-ink">
+          {SHOP.cta}
+        </a>
+      </div>
+      <ul class="divide-y divide-white/10 border-y border-white/10">
+        {SHOP.items.map((item) => (
+          <li class="flex items-baseline justify-between gap-4 py-4">
+            <span>{item.name}</span>
+            <span class="display text-xl text-peach tabular-nums whitespace-nowrap">
+              {formatRsd(item.price)} din
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,70 @@
+---
+/** "Galerija" from the nav: original typographic posters of club events instead of stock photos. */
+import { EVENTS } from '../data/content';
+import SportArt from './SportArt.astro';
+
+const tones: Record<string, string> = {
+  peach: 'bg-peach text-ink',
+  ink: 'bg-ink text-white',
+  sky: 'bg-sky text-ink',
+  maroon: 'bg-maroon text-white',
+  fog: 'bg-white text-ink',
+};
+const accents: Record<string, string> = {
+  peach: 'text-ink/25',
+  ink: 'text-peach/70',
+  sky: 'text-maroon-deep/40',
+  maroon: 'text-peach/60',
+  fog: 'text-sky',
+};
+---
+
+<section id="dogadjaji" class="bg-paper py-20 sm:py-28" aria-labelledby="events-title">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <p class="eyebrow text-maroon" data-reveal>
+        {EVENTS.eyebrow}
+      </p>
+      <h2
+        id="events-title"
+        class="display mt-4 text-[clamp(2.5rem,6vw,4.5rem)] uppercase"
+        data-reveal
+      >
+        {EVENTS.title}
+      </h2>
+      <p class="mt-5 text-lg text-slate" data-reveal>
+        {EVENTS.lead}
+      </p>
+    </div>
+
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {EVENTS.items.map((e, i) => (
+        <li
+          class:list={[
+            'group grain relative flex aspect-[4/5] flex-col justify-between overflow-hidden p-7 transition-transform duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1',
+            tones[e.tone],
+            e.tone === 'fog' && 'ring-1 ring-line ring-inset',
+          ]}
+          data-reveal
+        >
+          <SportArt
+            art={e.mark}
+            class:list={[
+              'absolute -top-6 -right-14 w-[70%] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:rotate-6',
+              accents[e.tone],
+            ]}
+          />
+          <p class="eyebrow relative flex justify-between">
+            <span>Gard</span>
+            <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          </p>
+          <div class="relative">
+            <h3 class="display text-[clamp(2.75rem,5vw,4rem)] uppercase">{e.title}</h3>
+            <p class="mt-3 text-[0.95rem] opacity-85">{e.kind}</p>
+            <p class="eyebrow mt-5 inline-block border-t-2 border-current pt-2">{e.date}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

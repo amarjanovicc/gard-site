@@ -1,0 +1,104 @@
+---
+/** Four membership cards from the Figma: struck regular price, sale price in maroon, features. */
+import { PRICING, formatRsd } from '../data/content';
+---
+
+<section id="cenovnik" class="bg-fog py-20 sm:py-28" aria-labelledby="pricing-title">
+  <div class="container-page">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="eyebrow text-maroon" data-reveal>
+          {PRICING.eyebrow}
+        </p>
+        <h2
+          id="pricing-title"
+          class="display mt-4 text-[clamp(2.5rem,6vw,4.5rem)] uppercase"
+          data-reveal
+        >
+          {PRICING.title}
+        </h2>
+      </div>
+      <p class="max-w-sm text-slate" data-reveal>
+        {PRICING.note}
+      </p>
+    </div>
+
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {PRICING.plans.map((plan) => (
+        <li
+          class:list={[
+            'relative flex flex-col p-7',
+            plan.featured ? 'bg-ink text-white' : 'bg-white text-ink',
+          ]}
+          data-reveal
+        >
+          {plan.featured && (
+            <p class="eyebrow absolute -top-3 left-7 bg-peach px-3 py-1 text-xs text-ink">
+              {PRICING.featured}
+            </p>
+          )}
+          <h3 class="display text-2xl tracking-wide uppercase">{plan.name}</h3>
+          <p class:list={['mt-4 text-sm', plan.featured ? 'text-mist' : 'text-slate']}>
+            <span class="sr-only">{PRICING.was}: </span>
+            <s>{formatRsd(plan.price)} din</s>
+          </p>
+          <p class="mt-1">
+            <span
+              class:list={['eyebrow block text-xs', plan.featured ? 'text-peach' : 'text-maroon']}
+            >
+              {PRICING.sale}
+            </span>
+            <span class="sr-only">{PRICING.now}: </span>
+            <span
+              class:list={[
+                'display text-5xl tabular-nums',
+                plan.featured ? 'text-peach' : 'text-maroon',
+              ]}
+            >
+              {formatRsd(plan.sale)}
+            </span>
+            <span class="display ml-1 text-xl">din</span>
+          </p>
+          <p class:list={['text-sm', plan.featured ? 'text-mist' : 'text-slate']}>{plan.period}</p>
+          <ul
+            class:list={[
+              'mt-6 mb-8 space-y-2.5 border-t pt-6',
+              plan.featured ? 'border-white/15' : 'border-line',
+            ]}
+          >
+            {plan.features.map((f) => (
+              <li class="flex gap-3">
+                <svg
+                  viewBox="0 0 16 16"
+                  class:list={[
+                    'mt-1 size-4 shrink-0',
+                    plan.featured ? 'text-peach' : 'text-maroon',
+                  ]}
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  aria-hidden="true"
+                >
+                  <path d="m3 8.5 3 3 7-7" />
+                </svg>
+                {f}
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#kontakt"
+            class:list={[
+              'btn mt-auto',
+              plan.featured
+                ? 'bg-peach text-ink hover:bg-white'
+                : 'bg-maroon text-white hover:bg-ink',
+            ]}
+          >
+            {PRICING.cta}
+            <span class="sr-only">: {plan.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

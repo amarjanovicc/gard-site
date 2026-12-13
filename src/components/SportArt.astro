@@ -1,0 +1,96 @@
+---
+/**
+ * Original line emblems for each discipline (the Figma uses unlicensed stock photos).
+ * Every stroke has pathLength="1" so src/scripts/motion.ts can draw it in.
+ */
+import type { SportArt } from '../data/content';
+
+interface Props {
+  art: SportArt;
+  class?: string;
+}
+const { art, class: className } = Astro.props;
+
+// Octagon points on a circle, starting at 22.5° so a flat side faces up.
+const octagon = (r: number) =>
+  Array.from({ length: 8 }, (_, i) => {
+    const a = ((22.5 + i * 45) * Math.PI) / 180;
+    return `${(100 + r * Math.cos(a)).toFixed(1)},${(100 + r * Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
+
+const rays = Array.from({ length: 8 }, (_, i) => {
+  const a = ((i * 45 - 90) * Math.PI) / 180;
+  const len = i % 2 === 0 ? 78 : 56;
+  return {
+    x1: 100 + 26 * Math.cos(a),
+    y1: 100 + 26 * Math.sin(a),
+    x2: 100 + len * Math.cos(a),
+    y2: 100 + len * Math.sin(a),
+  };
+});
+---
+
+<svg
+  viewBox="0 0 200 200"
+  class={className}
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  data-art
+>
+  {art === 'ring' && (
+    <g stroke-width="3">
+      <line x1="70" y1="22" x2="70" y2="186" stroke-width="7" pathLength="1" />
+      {[58, 96, 134].map((y, i) => (
+        <>
+          <line x1="70" y1={y} x2="198" y2={y + 22 + i * 4} pathLength="1" />
+          <line x1="70" y1={y} x2="2" y2={y + 30 + i * 5} pathLength="1" />
+          <rect x="62" y={y - 6} width="16" height="12" rx="3" pathLength="1" />
+        </>
+      ))}
+      <circle cx="148" cy="44" r="10" pathLength="1" class="text-peach" />
+    </g>
+  )}
+  {art === 'limbs' && (
+    <g stroke-width="3">
+      <circle cx="100" cy="100" r="18" pathLength="1" />
+      {rays.map((r, i) => (
+        <>
+          <line {...r} pathLength="1" />
+          {i % 2 === 0 && <circle cx={r.x2} cy={r.y2} r="7" pathLength="1" />}
+        </>
+      ))}
+    </g>
+  )}
+  {art === 'tatami' && (
+    <g stroke-width="3">
+      <rect x="20" y="20" width="80" height="40" pathLength="1" />
+      <rect x="100" y="20" width="40" height="80" pathLength="1" />
+      <rect x="140" y="20" width="40" height="80" pathLength="1" />
+      <rect x="20" y="60" width="40" height="80" pathLength="1" />
+      <rect x="60" y="60" width="40" height="80" pathLength="1" />
+      <rect x="100" y="100" width="80" height="40" pathLength="1" />
+      <rect x="20" y="140" width="80" height="40" pathLength="1" />
+      <rect x="100" y="140" width="80" height="40" pathLength="1" />
+      <circle cx="100" cy="100" r="16" pathLength="1" class="text-peach" />
+    </g>
+  )}
+  {art === 'loops' && (
+    <g stroke-width="3">
+      <ellipse cx="82" cy="100" rx="58" ry="30" transform="rotate(-32 82 100)" pathLength="1" />
+      <ellipse cx="118" cy="100" rx="58" ry="30" transform="rotate(32 118 100)" pathLength="1" />
+      <ellipse cx="100" cy="100" rx="72" ry="72" stroke-dasharray="2 9" stroke-width="2" />
+      <circle cx="100" cy="100" r="8" pathLength="1" class="text-peach" />
+    </g>
+  )}
+  {art === 'octagon' && (
+    <g stroke-width="3">
+      <polygon points={octagon(84)} stroke-width="5" pathLength="1" />
+      <polygon points={octagon(64)} stroke-dasharray="3 8" stroke-width="2" />
+      <line x1="100" y1="36" x2="100" y2="164" pathLength="1" />
+      <circle cx="100" cy="100" r="22" pathLength="1" class="text-peach" />
+    </g>
+  )}
+</svg>

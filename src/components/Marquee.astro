@@ -1,0 +1,22 @@
+---
+/** Band of discipline names between the hero and About. Decorative: the names are listed below. */
+import { SPORT_NAMES } from '../data/content';
+const run = [...SPORT_NAMES, ...SPORT_NAMES];
+---
+
+<div class="overflow-hidden border-y border-ink/10 bg-peach py-4 text-ink" aria-hidden="true">
+  <div class="animate-marquee flex w-max">
+    {[0, 1].map(() => (
+      <ul class="flex shrink-0 items-center">
+        {run.map((name) => (
+          <li class="display flex items-center text-3xl uppercase sm:text-4xl">
+            <span class="px-6">{name}</span>
+            <svg viewBox="0 0 10 10" class="size-3">
+              <circle cx="5" cy="5" r="5" fill="currentColor" />
+            </svg>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>

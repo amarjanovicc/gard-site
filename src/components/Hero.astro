@@ -1,0 +1,105 @@
+---
+/**
+ * Hero from the Figma (headline, lead, peach CTA). The boxing photo is replaced by an original
+ * ring drawn in SVG under a spotlight, with the club name as a huge outline behind it.
+ */
+import { HERO } from '../data/content';
+---
+
+<section
+  class="grain relative overflow-hidden bg-ink pt-32 pb-20 text-white sm:pt-40 lg:min-h-[100svh] lg:pb-28"
+  aria-labelledby="hero-title"
+>
+  <!-- spotlight -->
+  <div
+    class="pointer-events-none absolute -top-1/4 right-[-20%] -z-10 aspect-square w-[min(110vw,68rem)] rounded-full bg-[radial-gradient(closest-side,rgb(224_154_114/0.32),rgb(224_154_114/0.08)_55%,transparent)]"
+    data-hero-light
+    aria-hidden="true"
+  ></div>
+
+  <p
+    class="display pointer-events-none absolute right-[-4vw] bottom-[-3vw] -z-10 text-[34vw] leading-none text-transparent uppercase select-none [-webkit-text-stroke:1px_rgb(191_207_220/0.14)]"
+    aria-hidden="true"
+    data-hero-word
+  >
+    Gard
+  </p>
+
+  <!-- ring corner: three ropes converging on a post -->
+  <svg
+    class="pointer-events-none absolute right-[-40%] bottom-[-6%] -z-10 w-[150%] max-w-none text-sky/30 sm:right-[-15%] sm:w-[95%] lg:top-[45%] lg:right-0 lg:bottom-auto lg:w-[62%] lg:-translate-y-1/3 lg:text-sky/45"
+    viewBox="0 0 900 600"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    aria-hidden="true"
+    data-hero-ring
+  >
+    <line x1="560" y1="40" x2="560" y2="600" stroke-width="10" pathLength="1"></line>
+    {[150, 270, 390].map((y, i) => (
+      <>
+        <path
+          d={`M560 ${y} Q 740 ${y + 40 + i * 8} 900 ${y + 70 + i * 14}`}
+          stroke-width="5"
+          pathLength="1"
+        />
+        <path
+          d={`M560 ${y} Q 300 ${y + 50 + i * 10} 0 ${y + 120 + i * 18}`}
+          stroke-width="5"
+          pathLength="1"
+        />
+        <rect
+          x="542"
+          y={y - 16}
+          width="36"
+          height="32"
+          rx="6"
+          class="text-peach"
+          stroke-width="4"
+          pathLength="1"
+        />
+      </>
+    ))}
+  </svg>
+
+  <div class="container-page">
+    <p class="eyebrow mb-6 text-peach" data-hero>
+      {HERO.eyebrow}
+    </p>
+    <h1 id="hero-title" class="display max-w-[12ch] text-[clamp(3.4rem,11vw,8.5rem)]">
+      {HERO.title.map((word) => (
+        <>
+          <span class="inline-block overflow-hidden pb-[0.06em] align-bottom">
+            <span class="inline-block" data-hero-line>
+              {word}
+            </span>
+          </span>{' '}
+        </>
+      ))}
+    </h1>
+    <p class="mt-8 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl" data-hero>
+      {HERO.lead}
+    </p>
+    <div class="mt-10 flex flex-wrap gap-4" data-hero>
+      <a href="#kontakt" class="btn group bg-peach text-ink hover:bg-white">
+        {HERO.cta}
+        <svg
+          viewBox="0 0 16 16"
+          class="size-4 transition-transform group-hover:translate-x-1"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          aria-hidden="true"
+        >
+          <path d="m6 3 5 5-5 5"></path>
+        </svg>
+      </a>
+      <a
+        href="#raspored"
+        class="btn border border-white/30 text-white hover:border-peach hover:text-peach"
+      >
+        {HERO.secondary}
+      </a>
+    </div>
+  </div>
+</section>

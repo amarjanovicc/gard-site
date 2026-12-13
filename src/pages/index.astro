@@ -1,0 +1,30 @@
+---
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Events from '../components/Events.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Pricing from '../components/Pricing.astro';
+import Schedule from '../components/Schedule.astro';
+import Shop from '../components/Shop.astro';
+import Sports from '../components/Sports.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base>
+  <Header />
+  <main id="sadrzaj" tabindex="-1" class="focus:outline-none">
+    <Hero />
+    <Marquee />
+    <About />
+    <Sports />
+    <Schedule />
+    <Pricing />
+    <Shop />
+    <Events />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

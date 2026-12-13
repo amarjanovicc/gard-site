@@ -1,0 +1,102 @@
+---
+/**
+ * "Odaberi pravi sport": the Figma's alternating art/text tiles on sky blue. Each tile has a
+ * "Saznaj više" disclosure with age group, times and gear.
+ */
+import { SPORTS, SPORTS_INTRO } from '../data/content';
+import SportArt from './SportArt.astro';
+---
+
+<section id="sportovi" class="bg-paper py-20 sm:py-28" aria-labelledby="sports-title">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <p class="eyebrow text-maroon" data-reveal>
+        {SPORTS_INTRO.eyebrow}
+      </p>
+      <h2
+        id="sports-title"
+        class="display mt-4 text-[clamp(2.5rem,6vw,4.5rem)] uppercase"
+        data-reveal
+      >
+        {SPORTS_INTRO.title}
+      </h2>
+      <p class="mt-5 text-lg text-slate" data-reveal>
+        {SPORTS_INTRO.lead}
+      </p>
+    </div>
+
+    <ol class="mt-14 space-y-4 sm:space-y-0">
+      {SPORTS.map((sport, i) => (
+        <li class="grid overflow-hidden bg-sky sm:grid-cols-2" data-reveal>
+          <div
+            class:list={[
+              'grain relative grid aspect-[4/3] place-items-center bg-ink text-sky sm:aspect-auto sm:min-h-[22rem]',
+              i % 2 === 1 && 'sm:order-2',
+            ]}
+          >
+            <SportArt art={sport.art} class="w-1/2 max-w-64" />
+            <span class="display absolute top-5 left-6 text-lg text-peach" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+          </div>
+          <div class="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
+            <h3 class="display text-[clamp(2rem,4vw,3rem)] uppercase">{sport.name}</h3>
+            <span class="rule mt-3" />
+            <p class="mt-5 max-w-md leading-relaxed text-ink/85">{sport.text}</p>
+            <div class="mt-6">
+              <button
+                type="button"
+                class="btn bg-maroon text-white hover:bg-ink"
+                aria-expanded="false"
+                aria-controls={`sport-${sport.id}`}
+                data-more={SPORTS_INTRO.more}
+                data-less={SPORTS_INTRO.less}
+                data-disclosure
+              >
+                <span>{SPORTS_INTRO.more}</span>
+                <span class="sr-only">: {sport.name}</span>
+                <svg
+                  viewBox="0 0 16 16"
+                  class="size-4 transition-transform"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  aria-hidden="true"
+                >
+                  <path d="m4 6 4 4 4-4" />
+                </svg>
+              </button>
+              <dl
+                id={`sport-${sport.id}`}
+                class="mt-6 grid gap-3 border-t border-ink/15 pt-5 text-[0.95rem]"
+                hidden
+              >
+                {sport.details.map((d) => (
+                  <div class="grid gap-1 sm:grid-cols-[6.5rem_1fr]">
+                    <dt class="eyebrow text-maroon-deep">{d.label}</dt>
+                    <dd>{d.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-disclosure]').forEach((button) => {
+    const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
+    const text = button.querySelector('span')!;
+    const icon = button.querySelector('svg')!;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      text.textContent = open ? button.dataset.less! : button.dataset.more!;
+      icon.style.rotate = open ? '180deg' : '';
+    });
+  });
+</script>

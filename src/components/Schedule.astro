@@ -1,0 +1,90 @@
+---
+/**
+ * Weekly timetable. The Figma only pasted a reference image here; this is a real table.
+ * On narrow screens it scrolls sideways with the time column pinned.
+ */
+import { SCHEDULE, sportTone } from '../data/content';
+
+const tone = {
+  peach: 'bg-peach text-ink',
+  sky: 'bg-sky text-ink',
+  maroon: 'bg-maroon text-white',
+  fog: 'bg-fog text-ink',
+};
+---
+
+<section
+  id="raspored"
+  class="grain bg-ink py-20 text-white sm:py-28"
+  aria-labelledby="schedule-title"
+>
+  <div class="container-page">
+    <p class="eyebrow text-peach" data-reveal>
+      {SCHEDULE.eyebrow}
+    </p>
+    <h2
+      id="schedule-title"
+      class="display mt-4 text-[clamp(2.5rem,6vw,4.5rem)] uppercase"
+      data-reveal
+    >
+      {SCHEDULE.title}
+    </h2>
+    <p class="mt-4 text-mist md:hidden">{SCHEDULE.hint} →</p>
+
+    <div
+      class="mt-10 overflow-x-auto rounded-sm border border-white/10 [scrollbar-color:var(--color-peach)_transparent]"
+      tabindex="0"
+      role="region"
+      aria-labelledby="schedule-caption"
+      data-reveal
+    >
+      <table class="w-full min-w-[56rem] border-collapse text-left text-[0.95rem]">
+        <caption id="schedule-caption" class="sr-only">
+          {SCHEDULE.caption}
+        </caption>
+        <thead>
+          <tr class="bg-ink-2">
+            <th scope="col" class="sticky left-0 z-10 bg-ink-2 px-4 py-4 eyebrow text-mist">
+              <span class="sr-only">Termin</span>
+            </th>
+            {SCHEDULE.days.map((d, i) => (
+              <th scope="col" class="eyebrow px-3 py-4 text-peach">
+                <abbr title={SCHEDULE.daysLong[i]} class="no-underline">
+                  {d}
+                </abbr>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {SCHEDULE.rows.map((row) => (
+            <tr class="border-t border-white/10">
+              <th
+                scope="row"
+                class="sticky left-0 z-10 bg-ink px-4 py-3 font-medium whitespace-nowrap text-white tabular-nums"
+              >
+                {row.time}
+              </th>
+              {row.cells.map((c) =>
+                c ? (
+                  <td class="p-1.5">
+                    <span class:list={['block px-3 py-3 font-medium', tone[sportTone(c)]]}>
+                      {c}
+                    </span>
+                  </td>
+                ) : (
+                  <td class="p-1.5">
+                    <span class="block px-3 py-3 text-white/25">
+                      <span aria-hidden="true">–</span>
+                      <span class="sr-only">{SCHEDULE.empty}</span>
+                    </span>
+                  </td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

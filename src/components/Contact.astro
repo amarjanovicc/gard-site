@@ -1,0 +1,109 @@
+---
+/** Contact and a trial-session form. Gard is a concept, so the form answers locally and sends nothing. */
+import { CONTACT, SPORTS } from '../data/content';
+
+const field =
+  'mt-2 block w-full border-0 border-b-2 border-ink/25 bg-transparent px-0 py-3 text-lg text-ink placeholder:text-slate/70 focus:border-maroon focus:ring-0 focus:outline-none';
+---
+
+<section id="kontakt" class="bg-fog py-20 sm:py-28" aria-labelledby="contact-title">
+  <div class="container-page grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <div>
+      <p class="eyebrow text-maroon" data-reveal>
+        {CONTACT.eyebrow}
+      </p>
+      <h2
+        id="contact-title"
+        class="display mt-4 text-[clamp(2.5rem,6vw,4.5rem)] uppercase"
+        data-reveal
+      >
+        {CONTACT.title}
+      </h2>
+      <p class="mt-5 max-w-md text-lg text-ink/85" data-reveal>
+        {CONTACT.lead}
+      </p>
+
+      <div class="mt-10 grid gap-8 sm:grid-cols-2" data-reveal>
+        <address class="not-italic">
+          <p class="eyebrow text-maroon">Adresa</p>
+          <p class="mt-2 text-lg">
+            {CONTACT.address.map((l) => (
+              <span class="block">{l}</span>
+            ))}
+          </p>
+        </address>
+        <div>
+          <p class="eyebrow text-maroon">{CONTACT.hoursTitle}</p>
+          <dl class="mt-2 space-y-1">
+            {CONTACT.hours.map((h) => (
+              <div class="flex justify-between gap-4 sm:block">
+                <dt class="text-slate">{h.days}</dt>
+                <dd class="font-medium tabular-nums">{h.time}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <form id="trial-form" class="bg-white p-7 sm:p-10" novalidate data-reveal>
+      <div class="grid gap-7">
+        <label class="block">
+          <span class="eyebrow text-slate">{CONTACT.form.name}</span>
+          <input name="name" type="text" autocomplete="name" required class={field} />
+        </label>
+        <label class="block">
+          <span class="eyebrow text-slate">{CONTACT.form.reach}</span>
+          <input name="reach" type="text" autocomplete="email" required class={field} />
+        </label>
+        <label class="block">
+          <span class="eyebrow text-slate">{CONTACT.form.sport}</span>
+          <select name="sport" class={field}>
+            <option>{CONTACT.form.sportAny}</option>
+            {SPORTS.map((s) => (
+              <option>{s.name}</option>
+            ))}
+          </select>
+        </label>
+        <label class="block">
+          <span class="eyebrow text-slate">{CONTACT.form.message}</span>
+          <textarea name="message" rows="3" class={field}></textarea>
+        </label>
+      </div>
+      <button type="submit" class="btn mt-9 w-full bg-maroon text-white hover:bg-ink sm:w-auto">
+        {CONTACT.form.submit}
+      </button>
+      <p class="mt-4 text-sm text-slate">{CONTACT.form.note}</p>
+      <p
+        id="form-status"
+        class="mt-4 font-medium text-maroon empty:hidden"
+        role="status"
+        aria-live="polite"
+      ></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { CONTACT } from '../data/content';
+
+  const form = document.getElementById('trial-form') as HTMLFormElement;
+  const status = document.getElementById('form-status')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const reach = String(data.get('reach') ?? '').trim();
+    const nameInput = form.elements.namedItem('name') as HTMLInputElement;
+    const reachInput = form.elements.namedItem('reach') as HTMLInputElement;
+    nameInput.setAttribute('aria-invalid', String(!name));
+    reachInput.setAttribute('aria-invalid', String(!reach));
+    if (!name || !reach) {
+      status.textContent = CONTACT.form.required;
+      (!name ? nameInput : reachInput).focus();
+      return;
+    }
+    status.textContent = CONTACT.form.thanks(name.split(' ')[0]);
+    form.reset();
+  });
+</script>

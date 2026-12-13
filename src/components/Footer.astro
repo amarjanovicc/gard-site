@@ -1,0 +1,40 @@
+---
+import { FOOTER, NAV, SITE } from '../data/content';
+import Logo from './Logo.astro';
+---
+
+<footer class="grain bg-ink py-14 text-white">
+  <div class="container-page flex flex-col items-center gap-8 text-center">
+    <Logo class="size-16" />
+    <p class="display text-3xl tracking-wide uppercase">
+      {SITE.name}
+      <span class="sr-only">
+        {' '}
+        — {SITE.tagline}, {SITE.city}
+      </span>
+    </p>
+    <nav aria-label="Navigacija u podnožju">
+      <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-mist">
+        {NAV.map((item) => (
+          <li>
+            <a href={item.href} class="hover:text-peach">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="max-w-md text-sm text-mist">
+      {FOOTER.concept}
+      <a
+        href={FOOTER.authorHref}
+        class="text-white underline decoration-peach underline-offset-4 hover:text-peach"
+      >
+        {FOOTER.author}
+      </a>
+    </p>
+    <a href="#" class="eyebrow text-peach hover:text-white">
+      ↑ {FOOTER.top}
+    </a>
+  </div>
+</footer>
